@@ -1,29 +1,31 @@
+import { useState } from 'react';
 import Head from 'next/head';
 import QRCodeList from '@/components/QRCodeList';
 import Button from '@/components/Button';
 import Link from '@/components/Link';
 import styles from '@/styles/QRCodeListPage.module.css';
 import dbConnect from '@/db/dbConnect';
-import ShortLink from '@/db/models/ShortLink';
-import axios from 'axios';
-import { useState } from 'react';
-
+import QRCode from '@/db/models/QRCode';
+import axios from '@/lib/axios';
 
 export async function getServerSideProps() {
   await dbConnect();
-  const qrCodes = await ShortLink.find();
+  const qrcodes = await QRCode.find();
   return {
     props: {
-      qrCodes: JSON.parse(JSON.stringify(qrCodes)),
-    }
-  }
+      qrcodes: JSON.parse(JSON.stringify(qrcodes)),
+    },
+  };
 }
 
-export default function QRCodeListPage({qrCodes:initialQrcode}) {
-  const [qrCodeLists, setQrCodeLists] = useState(initialQrcode);
+export default function QRCodeListPage({ qrcodes: initialQRCodes }) {
+  const [qrcodes, setQRCodes] = useState(initialQRCodes);
+
   async function handleDelete(id) {
-    await axios.delete(`/qrcodes/${id}`)
-    setQrCodeLists(qrCodeLists.filter((qrCodeList)=> qrCodeList._id !== id))
+    await axios.delete(`/qrcodes/${id}`);
+    setQRCodes((prevQRCodes) =>
+      prevQRCodes.filter((qrcode) => qrcode._id !== id)
+    );
   }
 
   return (
@@ -38,7 +40,7 @@ export default function QRCodeListPage({qrCodes:initialQrcode}) {
             새로 만들기
           </Button>
         </header>
-        <QRCodeList items={qrCodeLists} onDelete={handleDelete} />
+        <QRCodeList items={qrcodes} onDelete={handleDelete} />
       </div>
     </>
   );
