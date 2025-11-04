@@ -1,0 +1,8 @@
+{
+  "/_app": "pages/_app.js",
+  "/_document": "pages/_document.js",
+  "/_error": "pages/_error.js",
+  "/short-links/[id]": "pages/short-links/[id].js",
+  "/api/short-links/[id]": "pages/api/short-links/[id].js",
+  "/short-links": "pages/short-links.js"
+}

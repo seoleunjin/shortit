@@ -1,0 +1,26 @@
+GET http://localhost:3000/api/short-links/
+
+###
+GET http://localhost:3000/api/short-links/123?q=codeit
+
+###
+
+POST  http://localhost:3000/api/short-links/
+Content-Type: application/json
+
+{
+    "title" : "codeit",
+    "url": "https://codeit.kr"
+}
+
+###
+PATCH http://localhost:3000/api/short-links/6908946348b6a09d5bd1e8d9
+Content-Type: application/json
+
+{
+    "title" : "codeit-edit-2"
+}
+
+###
+DELETE http://localhost:3000/api/short-links/6908955e48b6a09d5bd1e8db
+
